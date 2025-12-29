@@ -1,0 +1,101 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    font-family: 'Segoe UI', Impact, sans-serif;
+}
+
+/* 1. 啟動頁面 - 背景大合照 */
+#overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                url(photo/banner.jpg) no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: 1.5s ease-in-out;
+}
+
+/* 2. 故障風文字 (Glitch Effect) */
+.glitch {
+    font-size: 8rem;
+    font-weight: 900;
+    color: #fff;
+    position: relative;
+    text-shadow: 2px 2px #ff0000, -2px -2px #00f2ff;
+    animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(-3px, -3px); }
+    60% { transform: translate(3px, 3px); }
+    80% { transform: translate(3px, -3px); }
+    100% { transform: translate(0); }
+}
+
+/* 3. 動態眩光 (Lens Flare / Glow) */
+.glow-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.2) 0%, transparent 60%);
+    animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.4; transform: scale(1); }
+    to { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* 4. 帥氣按鈕 */
+#start-btn {
+    padding: 15px 45px;
+    background: transparent;
+    border: 2px solid #fff;
+    color: white;
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    cursor: pointer;
+    transition: 0.5s;
+    backdrop-filter: blur(5px);
+}
+
+#start-btn:hover {
+    background: #ff0000;
+    border-color: #ff0000;
+    box-shadow: 0 0 30px #ff0000;
+}
+
+/* 5. 進入後的內容隱藏控制 */
+.hidden {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+    transition: 2s;
+}
+
+.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 讓進入按鈕自動閃爍，誘導點擊 */
+#start-btn {
+    animation: glow-pulse 1.5s infinite;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+}
+
+@keyframes glow-pulse {
+    0% { transform: scale(1); box-shadow: 0 0 10px #ff0000; }
+    50% { transform: scale(1.05); box-shadow: 0 0 30px #ff0000; }
+    100% { transform: scale(1); box-shadow: 0 0 10px #ff0000; }
+}
